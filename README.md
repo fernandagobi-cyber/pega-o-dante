@@ -12,7 +12,7 @@ Não precisa de cadastro nem de assinatura.
 
 ## Salas para dois celulares
 
-Sem configurar nada, o jogo liga os dois celulares pelo servidor gratuito do PeerJS. Em algumas redes 4G/5G essa ligação direta não funciona. O Firebase resolve isso: a sala passa por ele e os celulares usam a ligação direta quando dá.
+Sem configurar nada, os dois celulares se encontram por servidores MQTT públicos e gratuitos (EMQX, HiveMQ e Eclipse), com as mensagens cifradas pelo código da sala. Quando a rede permite, passam sozinhos para a ligação direta. Esses servidores não têm garantia de funcionamento; quem quiser algo próprio pode usar o Firebase:
 
 1. Em <https://console.firebase.google.com>, crie um projeto no plano gratuito (Spark).
 2. Em **Realtime Database**, clique em **Criar banco de dados** e comece no modo bloqueado.
@@ -26,11 +26,11 @@ Os dados do `firebase-config.js` podem ficar públicos. Quem protege o banco sã
 | Arquivo | O que é |
 | --- | --- |
 | `index.html` | O jogo completo: gráficos, músicas, sons e regras |
-| `sala.js` | Criação e entrada em salas (Firebase ou PeerJS) |
+| `sala.js` | Criação e entrada em salas (retransmissor público ou Firebase) |
 | `firebase-config.js` | Dados do seu projeto Firebase |
 | `database.rules.json` | Regras de segurança do banco |
-| `three.js`, `peerjs.js`, `firebase-app.js`, `firebase-database.js` | Bibliotecas |
+| `three.js`, `mqtt.js`, `firebase-app.js`, `firebase-database.js` | Bibliotecas |
 
 ## Créditos
 
-Three.js e PeerJS (licença MIT), Firebase JS SDK (Apache 2.0). Efeitos sonoros a partir de gravações CC0 do Freesound, reunidas no ESC-50, e do pacote @fastmotion/sfx.
+Three.js e MQTT.js (licença MIT), Firebase JS SDK (Apache 2.0). Efeitos sonoros a partir de gravações CC0 do Freesound, reunidas no ESC-50, e do pacote @fastmotion/sfx.

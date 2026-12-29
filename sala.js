@@ -1,6 +1,6 @@
 /* Salas para jogar em dois celulares, sem conta.
    Com firebase-config.js preenchido, a sala fica no Firebase Realtime Database e, quando a rede deixa, os dois
-   celulares passam a conversar direto (mais rápido). Sem ele, usa o servidor gratuito do PeerJS. O jogo não muda:
+   celulares passam a conversar direto (mais rápido). Sem ele, usa retransmissores públicos. O jogo não muda:
    este arquivo só entrega a mesma "sala" que o jogo já esperava de window.claude.use('room'). */
 (()=>{const AB='abcdefghjkmnpqrstuvwxyz23456789',ok=s=>/^[a-z0-9]{5,12}$/.test(s||''),store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch(e){return null}};
 const fresh=()=>{const r=crypto.getRandomValues(new Uint8Array(6));return[...r].map(b=>AB[b%AB.length]).join('')};
@@ -47,29 +47,46 @@ const viaFirebase=cfg=>{S.via='firebase';let db,root,slot='',q=0,seen=-1,last=0,
   addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   return{up:()=>!!other,push,get direct(){return !!direct()}}};
 
-/* ---- PeerJS ----
-   Cada aparelho pega o primeiro lugar livre e procura os outros. Um lugar "fantasma" (página recarregada, celular que
-   saiu para o WhatsApp) nunca enche a sala, e quem ainda não escolheu personagem não ocupa vaga. "Sala cheia" só
-   aparece quando dois jogadores de verdade respondem que já estão juntos. */
-const viaPeer=()=>{S.via='peerjs';const base='pega-dante-'+sala+'-',SL='abcdef';let ses=null;try{ses=sessionStorage.getItem('pega-dante-eu');if(!ses){ses=Math.random().toString(36).slice(2,12);sessionStorage.setItem('pega-dante-eu',ses)}}catch(e){ses=ses||me}
-  let conn=null,mate='',peer=null,k=0,t0=0,fullAt=0;const out={};
-  const ready=()=>mine.k==='dante',pkt=()=>({i:me,s:ses,p:mine}),say=(c,m)=>{try{c&&c.open&&c.send(m)}catch(e){}},bye=c=>{try{c.close()}catch(e){}};
-  const lost=c=>{if(c!==conn)return;conn=null;mate='';gone()},push=()=>say(conn,pkt());
-  const busy=d=>conn&&conn.open&&Date.now()-t0<6000&&mate!==d.s&&other&&other.presence.role!==mine.role;
-  const hook=c=>{const hi=()=>{if(ready())say(c,pkt())};c.on('open',hi);
-    c.on('data',d=>{if(d&&d.full===1){if(c!==conn){fullAt=Date.now();fire();bye(c)}return}if(!d||typeof d.i!=='string'||typeof d.p!=='object'||!d.p||d.p.k!=='dante'||!ready())return;
-      if(c!==conn){if(busy(d)){say(c,{full:1});setTimeout(()=>bye(c),500);return}const q=conn;conn=c;mate=d.s;if(q)bye(q);hi()}t0=Date.now();fullAt=0;S.full=false;got(d.i,d.p)});
-    c.on('close',()=>lost(c));c.on('error',()=>lost(c))};
-  const call=()=>{if(!ready()||!peer||!peer.open||(conn&&conn.open&&Date.now()-t0<4000))return;for(let n=0;n<k;n++){const o=out[n];if(o&&!o.dead&&Date.now()-o.t<(o.c.open?3000:7000))continue;if(o)bye(o.c);const c=peer.connect(base+SL[n],{reliable:false,serialization:'json'});if(c){out[n]={c,t:Date.now()};hook(c)}}};
-  const boot=()=>{let p;S.slot=SL[k];try{p=new Peer(base+SL[k],{debug:0,token:ses+k,...(window.__peerOpt||{})})}catch(e){S.net='erro';fire();return}peer=p;let end=false;const again=ms=>{if(end)return;end=true;setTimeout(()=>{try{p.destroy()}catch(e){}if(peer===p)boot()},ms)};
-    p.on('open',()=>{S.net='ok';fire();call()});p.on('connection',hook);
-    p.on('error',e=>{if(e.type==='unavailable-id'){k=(k+1)%SL.length;again(k?150:4000)}else if(e.type==='peer-unavailable'){const n=SL.indexOf(String(e.message).trim().slice(-1));if(out[n])out[n].dead=1}else if(e.type==='browser-incompatible'){S.net='erro';fire()}else if(e.type!=='webrtc'){if(!S.open){S.net='caiu';fire()}if(!p.open||p.destroyed)again(3000)}});
-    p.on('disconnected',()=>{if(!p.destroyed&&!end)setTimeout(()=>{try{!p.destroyed&&p.disconnected&&p.reconnect()}catch(e){again(1000)}},1200)})};
-  const js=()=>new Promise((y,n)=>{if(window.Peer)return y();const e=document.createElement('script');e.src='peerjs.js';e.onload=y;e.onerror=n;document.head.append(e)});js().then(boot,()=>{S.net='caiu';fire()});
-  setInterval(()=>{if(conn&&Date.now()-t0>9000){const c=conn;lost(c);bye(c)}call();push();const f=Date.now()-fullAt<7000&&!S.open;if(f!==S.full){S.full=f;fire()}},1500);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&peer&&!peer.destroyed&&peer.disconnected)try{peer.reconnect()}catch(e){}});
-  addEventListener('pagehide',e=>{try{!e.persisted&&peer&&peer.destroy()}catch(x){}});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
-  return{up:()=>!!(conn&&conn.open&&other),push:()=>{push();if(!conn)call()}}};
+/* ---- Retransmissor público (sem conta) ----
+   Os dois celulares só precisam de internet: as mensagens passam por servidores MQTT públicos, cifradas com o código da
+   sala. Vários servidores ao mesmo tempo, para o caso de um estar fora ou bloqueado. Quando a rede permite, o jogo
+   passa sozinho para a ligação direta, mais rápida; se ela cair, volta para o retransmissor.
+   Uma página recarregada ou esquecida aberta não enche a sala, e quem não escolheu personagem não ocupa vaga. */
+const viaRelay=()=>{S.via='retransmissor';const URLS=window.__relayUrls||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+  let ses=me;try{ses=sessionStorage.getItem('pega-dante-eu')||me;sessionStorage.setItem('pega-dante-eu',ses)}catch(e){}
+  const cl=[],heard=[],enc=new TextEncoder(),dec=new TextDecoder();let key=null,topic='',q=0,seen=-1,last=0,sent=0,beat=0,tm=0,mate='',mateM='',fullAt=0,pc=null,dc=null,dcAt=0,tries=0,tryAt=0;
+  const ready=()=>mine.k==='dante',direct=()=>!!(dc&&dc.readyState==='open'),playing=()=>!!mine.in;
+  const setup=async()=>{const b=await crypto.subtle.importKey('raw',enc.encode('pega-o-dante:'+sala),'PBKDF2',false,['deriveBits']),r=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('parque dos ipes'),iterations:60000},b,384));key=await crypto.subtle.importKey('raw',r.slice(0,32),'AES-GCM',false,['encrypt','decrypt']);topic='pega-o-dante/'+[...r.slice(32)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const air=async(m,all)=>{if(!key)return;const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify({...m,i:me,s:ses})))),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);
+    const on=cl.map((x,n)=>x.connected?n:-1).filter(n=>n>=0),good=on.filter(n=>Date.now()-(heard[n]||0)<5000);for(const n of all||!good.length?on:good.slice(0,1))cl[n].publish(topic,o,{qos:0})};
+  const pkt=()=>({q:++q,p:mine,m:other?other.peer:''});
+  const relay=()=>{tm=0;sent=Date.now();if(!ready())return;const all=!other||sent-beat>2500;if(all)beat=sent;air(pkt(),all)};
+  const push=()=>{if(!ready())return;if(direct()){try{if(dc.bufferedAmount<60000)dc.send(JSON.stringify({i:me,...pkt()}))}catch(e){}if(Date.now()-sent>3000)relay();return}
+    if(!tm)tm=setTimeout(relay,Math.max(0,(other?playing()?85:300:900)-(Date.now()-sent)))};
+  const hang=()=>{if(dc){dc.onclose=dc.onopen=dc.onmessage=null;try{dc.close()}catch(e){}}if(pc)try{pc.close()}catch(e){}pc=dc=null};
+  const drop=()=>{hang();mate=mateM='';gone()};
+  const wire=c=>{dc=c;c.onopen=()=>{dcAt=Date.now();tries=0};c.onclose=()=>{if(dc===c)hang()};c.onmessage=e=>{try{const d=JSON.parse(e.data);if(other&&d.i===other.peer){dcAt=Date.now();take(d)}}catch(x){}}};
+  const take=d=>{if(!(d.q>seen))return;seen=d.q;last=Date.now();mateM=d.m||'';got(d.i,d.p)};
+  const line=()=>{hang();return pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']}],...(window.__rtcOpt||{})})};
+  const gather=p=>new Promise(r=>{if(p.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);p.addEventListener('icegatheringstatechange',()=>{if(p.iceGatheringState==='complete'){clearTimeout(t);r()}})});
+  const offer=async()=>{if(!other||me>other.peer||direct()||!window.RTCPeerConnection||tries>2||Date.now()<tryAt||mateM!==me)return;tries++;tryAt=Date.now()+10000;const to=other.peer;try{const p=line();wire(p.createDataChannel('jogo',{ordered:false,maxRetransmits:0}));await p.setLocalDescription(await p.createOffer());await gather(p);if(p===pc)air({to,o:p.localDescription.sdp},1)}catch(e){hang()}};
+  const signal=async d=>{if(!other||d.i!==other.peer||!window.RTCPeerConnection)return;try{if(d.o){if(pc&&pc.rem===d.o)return;const p=line();p.rem=d.o;p.ondatachannel=e=>{if(p===pc)wire(e.channel)};await p.setRemoteDescription({type:'offer',sdp:d.o});await p.setLocalDescription(await p.createAnswer());await gather(p);if(p===pc)air({to:d.i,a:p.localDescription.sdp},1)}else if(d.a&&pc&&!pc.ans&&pc.signalingState==='have-local-offer'){pc.ans=1;await pc.setRemoteDescription({type:'answer',sdp:d.a})}}catch(e){hang()}};
+  const hear=async(n,buf)=>{let d;try{d=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12))))}catch(e){return}
+    if(!d||typeof d.i!=='string'||d.i===me)return;if(d.to){if(d.to===me)signal(d);return}if(!d.p||typeof d.p!=='object'||typeof d.q!=='number'||d.p.k!=='dante')return;
+    if(other&&d.i===other.peer){heard[n]=Date.now();take(d);return}if(!ready())return;
+    const live=other&&Date.now()-last<6000&&d.s!==mate&&other.presence.role!==mine.role&&!(d.m===me&&mateM!==me);
+    if(live)return;if(d.m&&d.m!==me&&!other&&d.s!==mate){if(!rival[d.i])rival[d.i]={};const r=rival[d.i];r.t=Date.now();r.m=d.m;if(rival[d.m]&&rival[d.m].m===d.i&&Date.now()-rival[d.m].t<3000){fullAt=Date.now();if(!S.full){S.full=true;fire()}}return}
+    if(other&&d.p.role===mine.role)return;hang();mate=d.s;seen=-1;heard.length=0;heard[n]=Date.now();tries=0;tryAt=Date.now()+800;S.full=false;fullAt=0;take(d);relay()};
+  const rival={};
+  const js=u=>new Promise((y,n)=>{if(window.mqtt)return y();const e=document.createElement('script');e.src=u;e.onload=y;e.onerror=n;document.head.append(e)});
+  const state=()=>{const up=direct()||cl.some(c=>c.connected),w=up?'ok':S.net==='abrindo'?'abrindo':'caiu';if(w!==S.net){S.net=w;fire()}};
+  (async()=>{try{if(!window.crypto||!crypto.subtle){S.net='erro';fire();return}await js('mqtt.js');await setup()}catch(e){console.error(e);S.net='caiu';fire();return}
+    URLS.forEach((u,n)=>{const c=mqtt.connect(u,{protocolVersion:5,clean:true,keepalive:20,reconnectPeriod:2500,connectTimeout:8000,clientId:'pd'+Math.random().toString(16).slice(2,14),resubscribe:false,queueQoSZero:false});cl.push(c);c.on('connect',()=>{c.subscribe(topic,{qos:0,nl:true});state();relay()});c.on('close',state);c.on('error',()=>{});c.on('message',(t,b)=>hear(n,new Uint8Array(b)))});
+    setTimeout(()=>{if(S.net==='abrindo'){S.net='caiu';fire()}},12000)})();
+  setInterval(()=>{if(direct()&&Date.now()-dcAt>2500)hang();if(other&&Date.now()-last>9000)drop();state();push();offer();if(S.full&&(other||Date.now()-fullAt>4000)){S.full=false;fire()}},1000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)cl.forEach(c=>{if(!c.connected)try{c.reconnect()}catch(e){}})});
+  addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  return{up:()=>!!other,push,get direct(){return direct()},get on(){return cl.map(c=>c.connected)}}};
 
 const room={peers:list,connected:()=>S.open,onPeers(h){hs.push(h);setTimeout(fire);return()=>{hs=hs.filter(x=>x!==h)}},async presence(patch){mine={...mine};for(const k in patch)patch[k]===null?delete mine[k]:mine[k]=patch[k];mine=JSON.parse(JSON.stringify(mine));net&&net.push()}};
-window.claude={use:async n=>{if(n!=='room')return null;if(!net){const c=window.FIREBASE_CONFIG;net=c&&c.databaseURL?viaFirebase(c):viaPeer();S.link2=()=>net.direct}return room}}})();
+window.claude={use:async n=>{if(n!=='room')return null;if(!net){const c=window.FIREBASE_CONFIG;net=c&&c.databaseURL?viaFirebase(c):viaRelay();S.link2=()=>net.direct;S.info=()=>net.on}return room}}})();
