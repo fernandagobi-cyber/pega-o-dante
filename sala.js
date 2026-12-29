@@ -47,20 +47,29 @@ const viaFirebase=cfg=>{S.via='firebase';let db,root,slot='',q=0,seen=-1,last=0,
   addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
   return{up:()=>!!other,push,get direct(){return !!direct()}}};
 
-/* ---- PeerJS ---- */
-const viaPeer=()=>{S.via='peerjs';const base='pega-dante-'+sala+'-';let conn=null,peer=null,slot='a',t0=0,miss=0,calling=null;
-  const set=s=>{slot=S.slot=s},lost=c=>{if(c&&c!==conn)return;conn=null;gone()},push=()=>{if(conn&&conn.open)try{conn.send({i:me,p:mine})}catch(e){}};
-  const hook=c=>{c.on('open',()=>{if(conn&&conn!==c&&conn.open&&Date.now()-t0<6000){try{c.send({full:1})}catch(e){}setTimeout(()=>c.close(),600);return}if(conn&&conn!==c){const q=conn;conn=null;try{q.close()}catch(e){}}conn=c;t0=Date.now();S.full=false;push();fire()});
-    c.on('data',d=>{if(d&&d.full===1){S.full=true;fire();return}if(c!==conn||!d||typeof d.i!=='string'||typeof d.p!=='object'||!d.p)return;t0=Date.now();got(d.i,d.p)});c.on('close',()=>lost(c));c.on('error',()=>lost(c))};
-  const call=()=>{if(slot!=='b'||!peer||peer.disconnected||peer.destroyed||(conn&&conn.open))return;if(calling&&!calling.open&&Date.now()-calling.t<7000)return;if(calling)try{calling.close()}catch(e){}calling=peer.connect(base+'a',{reliable:false,serialization:'json'});if(calling){calling.t=Date.now();hook(calling)}};
-  const boot=()=>{let p;try{p=new Peer(base+slot,window.__peerOpt||{debug:0})}catch(e){S.net='erro';fire();return}peer=p;let end=false;const again=ms=>{if(end)return;end=true;setTimeout(()=>{try{p.destroy()}catch(e){}if(peer===p)boot()},ms)};
-    p.on('open',()=>{S.net='ok';S.full=false;fire();call()});p.on('connection',c=>{slot==='a'?hook(c):c.close()});
-    p.on('error',e=>{if(e.type==='unavailable-id'){if(slot==='a'){set('b');again(200)}else{S.full=true;set('a');fire();again(4000)}}else if(e.type==='peer-unavailable'){calling=null;if(++miss>4){miss=0;set('a');again(300)}}else if(e.type==='browser-incompatible'){S.net='erro';fire()}else{S.net='caiu';fire();if(!p.open||p.destroyed)again(3000)}});
-    p.on('disconnected',()=>{if(!p.destroyed&&!end)setTimeout(()=>{try{!p.destroyed&&p.disconnected&&p.reconnect()}catch(e){again(1000)}},1500)})};
+/* ---- PeerJS ----
+   Cada aparelho pega o primeiro lugar livre e procura os outros. Um lugar "fantasma" (página recarregada, celular que
+   saiu para o WhatsApp) nunca enche a sala, e quem ainda não escolheu personagem não ocupa vaga. "Sala cheia" só
+   aparece quando dois jogadores de verdade respondem que já estão juntos. */
+const viaPeer=()=>{S.via='peerjs';const base='pega-dante-'+sala+'-',SL='abcdef';let ses=null;try{ses=sessionStorage.getItem('pega-dante-eu');if(!ses){ses=Math.random().toString(36).slice(2,12);sessionStorage.setItem('pega-dante-eu',ses)}}catch(e){ses=ses||me}
+  let conn=null,mate='',peer=null,k=0,t0=0,fullAt=0;const out={};
+  const ready=()=>mine.k==='dante',pkt=()=>({i:me,s:ses,p:mine}),say=(c,m)=>{try{c&&c.open&&c.send(m)}catch(e){}},bye=c=>{try{c.close()}catch(e){}};
+  const lost=c=>{if(c!==conn)return;conn=null;mate='';gone()},push=()=>say(conn,pkt());
+  const busy=d=>conn&&conn.open&&Date.now()-t0<6000&&mate!==d.s&&other&&other.presence.role!==mine.role;
+  const hook=c=>{const hi=()=>{if(ready())say(c,pkt())};c.on('open',hi);
+    c.on('data',d=>{if(d&&d.full===1){if(c!==conn){fullAt=Date.now();fire();bye(c)}return}if(!d||typeof d.i!=='string'||typeof d.p!=='object'||!d.p||d.p.k!=='dante'||!ready())return;
+      if(c!==conn){if(busy(d)){say(c,{full:1});setTimeout(()=>bye(c),500);return}const q=conn;conn=c;mate=d.s;if(q)bye(q);hi()}t0=Date.now();fullAt=0;S.full=false;got(d.i,d.p)});
+    c.on('close',()=>lost(c));c.on('error',()=>lost(c))};
+  const call=()=>{if(!ready()||!peer||!peer.open||(conn&&conn.open&&Date.now()-t0<4000))return;for(let n=0;n<k;n++){const o=out[n];if(o&&!o.dead&&Date.now()-o.t<(o.c.open?3000:7000))continue;if(o)bye(o.c);const c=peer.connect(base+SL[n],{reliable:false,serialization:'json'});if(c){out[n]={c,t:Date.now()};hook(c)}}};
+  const boot=()=>{let p;S.slot=SL[k];try{p=new Peer(base+SL[k],{debug:0,token:ses+k,...(window.__peerOpt||{})})}catch(e){S.net='erro';fire();return}peer=p;let end=false;const again=ms=>{if(end)return;end=true;setTimeout(()=>{try{p.destroy()}catch(e){}if(peer===p)boot()},ms)};
+    p.on('open',()=>{S.net='ok';fire();call()});p.on('connection',hook);
+    p.on('error',e=>{if(e.type==='unavailable-id'){k=(k+1)%SL.length;again(k?150:4000)}else if(e.type==='peer-unavailable'){const n=SL.indexOf(String(e.message).trim().slice(-1));if(out[n])out[n].dead=1}else if(e.type==='browser-incompatible'){S.net='erro';fire()}else if(e.type!=='webrtc'){if(!S.open){S.net='caiu';fire()}if(!p.open||p.destroyed)again(3000)}});
+    p.on('disconnected',()=>{if(!p.destroyed&&!end)setTimeout(()=>{try{!p.destroyed&&p.disconnected&&p.reconnect()}catch(e){again(1000)}},1200)})};
   const js=()=>new Promise((y,n)=>{if(window.Peer)return y();const e=document.createElement('script');e.src='peerjs.js';e.onload=y;e.onerror=n;document.head.append(e)});js().then(boot,()=>{S.net='caiu';fire()});
-  setInterval(()=>{if(conn&&conn.open&&other)miss=0;if(conn&&Date.now()-t0>9000){const c=conn;lost(c);try{c.close()}catch(e){}}call();push()},1500);
-  addEventListener('pagehide',()=>{try{peer&&peer.destroy()}catch(e){}});
-  return{up:()=>!!(conn&&conn.open),push}};
+  setInterval(()=>{if(conn&&Date.now()-t0>9000){const c=conn;lost(c);bye(c)}call();push();const f=Date.now()-fullAt<7000&&!S.open;if(f!==S.full){S.full=f;fire()}},1500);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&peer&&!peer.destroyed&&peer.disconnected)try{peer.reconnect()}catch(e){}});
+  addEventListener('pagehide',e=>{try{!e.persisted&&peer&&peer.destroy()}catch(x){}});addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+  return{up:()=>!!(conn&&conn.open&&other),push:()=>{push();if(!conn)call()}}};
 
 const room={peers:list,connected:()=>S.open,onPeers(h){hs.push(h);setTimeout(fire);return()=>{hs=hs.filter(x=>x!==h)}},async presence(patch){mine={...mine};for(const k in patch)patch[k]===null?delete mine[k]:mine[k]=patch[k];mine=JSON.parse(JSON.stringify(mine));net&&net.push()}};
 window.claude={use:async n=>{if(n!=='room')return null;if(!net){const c=window.FIREBASE_CONFIG;net=c&&c.databaseURL?viaFirebase(c):viaPeer();S.link2=()=>net.direct}return room}}})();
