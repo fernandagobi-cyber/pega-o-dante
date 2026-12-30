@@ -11,7 +11,7 @@
 <style>
 :root{--f:#ff5964;--c:#12b5b0;--d:#ffd23f;--ink:#2a1238;--paper:#fff6e6}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+html{background:#2a1238}html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 body{background:#f58a6b;color:#fff;font:600 17px/1.3 "Barlow Condensed","Arial Narrow",sans-serif;color-scheme:light;user-select:none;-webkit-user-select:none;touch-action:none}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
 button:focus-visible{outline:3px solid var(--d);outline-offset:3px}
@@ -20,6 +20,8 @@ h1,h2,.big{font-family:"Passion One","Arial Black",sans-serif;font-weight:900;li
 #view{position:fixed;inset:0;width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #salas{display:grid;gap:8px;width:100%}#salas[hidden]{display:none}.cod{display:flex;gap:8px;align-items:center;margin:0;min-width:0}.cod span{color:#ffe9cf;font-size:16px}.cod b{flex:1;font-size:26px;letter-spacing:.14em;line-height:1;user-select:all;-webkit-user-select:all}.cod .alt{width:auto;flex:none;padding:4px 14px}.cod input{flex:1;min-width:0;min-height:48px;box-sizing:border-box;border:0;border-radius:12px;padding:4px 14px;font:inherit;font-size:18px;background:#fff;color:var(--ink)}.cod input::placeholder{color:#6d5a78}
+#menu{padding-bottom:max(18px,3vh,calc(env(safe-area-inset-bottom) + 10px));padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+@media (orientation:landscape) and (max-height:330px){#menu h1{font-size:44px!important}.seg button{min-height:30px!important}.opts{gap:4px!important}}
 @media (orientation:landscape) and (max-height:560px){#salas{position:absolute;right:20px;bottom:138px;width:300px;gap:6px}#conv{position:absolute;right:20px;bottom:86px;width:300px!important;min-height:44px}.cod b{font-size:22px}.cod input,.cod .alt{min-height:44px}}
 </style>
 </head>
@@ -1115,7 +1117,11 @@ function level(){const n=P[0].score+P[1].score;lvl=min(5,1+(n+elapsed()/45|0)*.5
 function reset(){vehs.forEach(v=>{v.x=v.x0;v.z=v.z0;v.h=v.h0;v.rider=null});toys.forEach(t=>{t.life=0;t.m.visible=false});
   P.forEach((p,i)=>{Object.assign(p,{x:i?-1.6:1.6,z:-11,h:PI,yaw:PI,sp:0,t:0,score:0,v:null,dive:0,cd:0,down:0,hold:0,boost:0,jx:0,jy:0,dx:0,dz:0,k:{},subT:0,bigT:0,snap:1,taught:0,item:null,roll:0,shield:0,inv:0,splat:0,sr:0,vh:PI,yv:0,dc:0,uc:0,gr:0,kc:0,grT:0,tk:null,tn:0,kq:null,kn:0,ka:0,sof:0,side:0,fx:0,fy:0,on:0,nx:undefined});p.drop();p.ui.sub.classList.remove('on');p.ui.big.classList.remove('on')});
   ot=otF=0;nav.goal=-1;nav.ok=nav.tick=0;scan(NAVN);P.forEach(p=>{p.seen=0;p.hint=0;p.hc=0});Object.assign(d,{tell:0,tired:0,mix:0,motoOn:0,side:1,rest:0,x:0,z:-20,h:0,sp:0,st:'free',hold:0,safe:0,dodge:2,burst:0,moto:0,motoCd:8,toyCd:4,pumCd:8,lure:0,stun:0,by:null});Object.assign(A,{x:3,z:-14,h:0,sp:0,st:'idle',w:1,T:0,y:0,nx:undefined});d.nx=undefined;traps.forEach(t=>{t.life=0;t.m.visible=false});breaks.forEach(o=>{if(o.t>0)o.t=.01});uncrush();Object.assign(BL,{x:-22,y:.27,z:-20.5,vx:0,vy:0,vz:0,rs:0,idle:0,by:null,n:null});CE=0;npcs.concat(talkers).forEach(f=>{f.ox=f.oz=f.tx=f.tz=0;f.dg=f.hop=0;f.bt=0});items.forEach(drop);time=+opt.time;level()}
-function start(remote){net.on=opt.phones==='2';if(net.on&&net.role===1&&remote!==true){net.go++;send();return}if(net.on&&net.role===0){net.gid=1+(random()*1e9|0);net.ev=[];net.seenIn=false;net.pa=0}net.pz=0;net.pw=false;net.left=0;net.at=performance.now();audio();try{const f=document.documentElement.requestFullscreen;if(f&&matchMedia('(pointer:coarse)').matches)f.call(document.documentElement).catch(()=>{})}catch(e){}
+let fsOut=0;function fullOn(){try{const e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f||fsOut||document.fullscreenElement||document.webkitFullscreenElement||!matchMedia('(pointer:coarse)').matches)return;const p=f.call(e,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(x){}}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&state==='play'&&!document.hidden)fsOut=1;setTimeout(size,60);setTimeout(size,400)});
+$('o-role').addEventListener('click',e=>{if(e.target.closest('button')){fsOut=0;fullOn()}});
+document.addEventListener('pointerup',()=>{if(state==='play')fullOn()},true);
+function start(remote){net.on=opt.phones==='2';if(net.on&&net.role===1&&remote!==true){net.go++;send();return}if(net.on&&net.role===0){net.gid=1+(random()*1e9|0);net.ev=[];net.seenIn=false;net.pa=0}net.pz=0;net.pw=false;net.left=0;net.at=performance.now();audio();fsOut=0;fullOn();
   reset();state='play';count=3.6;net.quiet=1;for(const i of['menu','end','pause'])$(i).hidden=true;$('game').hidden=$('stop').hidden=false;size();both(opt.mode==='duo'?'Cerquem o Dante juntos: só vale com os dois por perto.':'Quem pegar o Dante mais vezes vence.',4);net.quiet=0;send()}
 function finish(){state='end';send();$('game').hidden=$('stop').hidden=true;$('end').hidden=false;P.forEach(p=>{p.drop();if(p.v){p.v.rider=null;p.v=null}});
   const[a,b]=P,n=a.score+b.score;winner=opt.mode==='duo'||a.score===b.score?null:a.score>b.score?a:b;
