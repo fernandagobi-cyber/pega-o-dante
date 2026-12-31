@@ -1,6 +1,6 @@
 # Pega o Dante!
 
-Jogo 3D para navegador. Dois jogadores correm atrás do Dante pelo parque, cada um no seu celular.
+Jogo 3D para navegador. Corra atrás do Dante pelo parque: duas pessoas, cada uma no seu celular, ou uma pessoa contra o computador. Melhor de 3 rounds.
 Não precisa de cadastro nem de assinatura.
 
 ## Colocar no ar com GitHub Pages
