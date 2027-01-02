@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<link rel="prefetch" href="dante-fer.js?v=28">
-<link rel="prefetch" href="dante-cha.js?v=28">
-<link rel="prefetch" href="dante-visM.js?v=28">
-<link rel="prefetch" href="dante-visF.js?v=28">
-<link rel="prefetch" href="dante-visK.js?v=28">
-<link rel="prefetch" href="dante-gente.js?v=28">
+<link rel="prefetch" href="dante-fer.js?v=29">
+<link rel="prefetch" href="dante-cha.js?v=29">
+<link rel="prefetch" href="dante-visM.js?v=29">
+<link rel="prefetch" href="dante-visF.js?v=29">
+<link rel="prefetch" href="dante-visK.js?v=29">
+<link rel="prefetch" href="dante-gente.js?v=29">
 <title>Pega o Dante!</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
@@ -55,7 +55,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .sup button{display:flex;align-items:center;gap:calc(1.1*var(--u));min-height:max(40px,calc(7.8*var(--u)));padding:0 calc(2.6*var(--u));border-radius:99px;font-weight:800;font-size:max(15px,calc(3.3*var(--u)));background:linear-gradient(#7a2bb0,#4f1a86);box-shadow:inset 0 2px 0 #c58cf0,inset 0 -3px 0 #2f0c5a,0 3px 9px #3a0a5a66}
 .sup svg{width:max(22px,calc(4.9*var(--u)));height:max(22px,calc(4.9*var(--u)))}
 #quem{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;max-width:46vw;padding:5px 15px 5px 6px;border-radius:99px;background:#3a0a4ab8;font-size:15px;z-index:2}
-#quem img{width:34px;height:34px;border-radius:50%;border:2px solid #fff;object-fit:cover}#quem img+img{margin-left:-15px}#quem img.fora{filter:grayscale(1) brightness(.6)}
+#quem i{display:block;width:34px;height:34px;border-radius:50%;border:2px solid #fff;overflow:hidden;background:#e7d6ff}#quem i+i{margin-left:-18px}#quem i>*{display:block;width:100%;height:100%;object-fit:cover}
 /* ---- inner screens ---- */
 .painel{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:clamp(8px,2.2vh,20px);background:linear-gradient(118deg,#ff8f45,#f2566a 32%,#d83c88 58%,#8a279c 88%);overflow-y:auto;touch-action:pan-y;z-index:5}
 .painel>*{flex:none}.painel::before,.painel::after{content:"";margin:auto}
@@ -69,8 +69,17 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .card[aria-pressed=true]{background:linear-gradient(#ffec4a,#ffc90a);box-shadow:inset 0 -6px 0 #e39a00,0 0 0 4px #fff,0 10px 26px #4a0b3a88}
 .card[aria-pressed=true]::after{content:"";position:absolute;right:-7px;top:-7px;width:38px;height:38px;border-radius:50%;background:#35c46a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80%;border:3px solid #fff}
 .eu{display:flex;gap:18px}.eu button{display:grid;justify-items:center;gap:5px;padding:8px 20px 9px;border-radius:22px;background:#4a0b3a66;font-weight:800;font-size:clamp(17px,4.600vh,24px);line-height:1}
-.eu img{width:clamp(70px,23vh,140px);height:clamp(70px,23vh,140px);border-radius:50%;border:4px solid #fff;object-fit:cover}.eu button[aria-pressed=true]{background:linear-gradient(#ffec4a,#ffc90a);color:var(--vinho)}
-.eu button[data-v="0"] img{border-color:var(--f)}.eu button[data-v="1"] img{border-color:var(--c)}
+.eu img{width:clamp(58px,18vh,112px);height:clamp(58px,18vh,112px);border-radius:50%;border:4px solid #fff;object-fit:cover}.eu button[aria-pressed=true]{background:linear-gradient(#ffec4a,#ffc90a);color:var(--vinho)}
+.eu button[data-v=fer] img{border-color:var(--f)}.eu button[data-v=cha] img{border-color:var(--c)}
+.eu .av{position:relative}.eu .av>i{display:grid;place-items:center;width:clamp(58px,18vh,112px);height:clamp(58px,18vh,112px);border-radius:50%;border:4px solid #b88cff;overflow:hidden;background:#e7d6ff;font:400 clamp(30px,10vh,56px)/1 "Lilita One",sans-serif;color:#7a2bb0}.eu .av svg{width:100%;height:100%;display:block}
+.edita{min-height:38px;padding:0 15px;border-radius:99px;background:linear-gradient(#7a2bb0,#4f1a86);box-shadow:inset 0 2px 0 #c58cf0,inset 0 -3px 0 #2f0c5a;font-weight:800;font-size:16px}
+#gente{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;min-height:42px}#gente span{display:flex;align-items:center;gap:7px;height:42px;padding:0 13px 0 5px;border-radius:99px;background:#4a0b3a8c;font-weight:800;font-size:16px;line-height:1}#gente span.vago{padding:0 14px;background:none;box-shadow:inset 0 0 0 2px #ffffff55;color:#ffffffb0;font-weight:600}#gente img,#gente svg{width:32px;height:32px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff}#gente .meu{background:#ffd60a;color:var(--vinho)}
+/* ---- avatar ---- */
+#avatar{padding:0;justify-content:stretch;align-items:stretch;display:grid;grid-template:minmax(0,1fr)/38% minmax(0,1fr);gap:0;overflow:hidden}#avatar[hidden]{display:none}#avatar::before,#avatar::after{display:none}
+#av-v{position:relative;min-height:0;background:radial-gradient(60% 55% at 50% 45%,#ffe3c8a0,#ffffff00)}#av-v canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#av-v p{position:absolute;left:0;right:0;bottom:44%;text-align:center}#av-v .mini{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(12px,env(safe-area-inset-bottom))}
+#av-o{min-height:0;display:flex;flex-direction:column;background:#4a0b3a80;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) 14px;gap:9px}#av-t{display:flex;gap:9px;align-items:center}#av-t input{flex:1;min-width:0;height:46px;border:0;border-radius:14px;padding:2px 14px;font:800 20px "Baloo 2",sans-serif;background:#fff;color:var(--vinho)}#av-t .ok{height:46px;padding:0 24px;border-radius:14px;font:400 22px/1 "Lilita One",sans-serif;color:var(--vinho);background:linear-gradient(#fff04a,#ffc400);box-shadow:inset 0 3px 0 #fffbc0,inset 0 -5px 0 #e8a000}
+#av-l{flex:1;min-height:0;overflow-y:auto;touch-action:pan-y;display:grid;gap:10px;align-content:start;padding:2px 2px 14px}#av-l>div{display:grid;grid-template-columns:84px 1fr;gap:8px;align-items:center}#av-l>div[hidden]{display:none}#av-l b{font-weight:800;font-size:16px;line-height:1}#av-l div div{display:flex;flex-wrap:wrap;gap:7px}#av-l button{min-width:44px;height:42px;padding:0 13px;border-radius:13px;font-weight:800;font-size:15px;color:var(--vinho);background:linear-gradient(#f1e8ff,#d3bdf6);box-shadow:inset 0 -3px 0 #a98be0}#av-l button.cr{padding:0;width:42px;min-width:42px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 3px #ffffffb0,inset 0 -4px 0 #00000022}#av-l button[aria-pressed=true]{background:linear-gradient(#ffec4a,#ffc90a);box-shadow:inset 0 -3px 0 #e39a00}#av-l button.cr[aria-pressed=true]{background:var(--k);box-shadow:0 0 0 3px #4a0d3c,0 0 0 6px #ffe01a}
+
 #sala .dois{display:flex;gap:clamp(14px,3vw,36px);align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
 #conv{display:grid;gap:9px;width:min(340px,86vw)}
 .cod{display:flex;gap:8px;align-items:center;margin:0;min-width:0;padding:5px 6px 5px 16px;border-radius:16px;background:#4a0b3a8c}.cod span{font-size:16px}.cod b{flex:1;font:800 27px/1 "Baloo 2",sans-serif;letter-spacing:.14em;user-select:all;-webkit-user-select:all}
@@ -94,7 +103,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 @media (orientation:portrait){:root{--u:min(1.19vw,.66vh)}
  #inicio{display:flex;flex-direction:column}#col{display:contents}#logo{order:0;margin-top:calc(9*var(--u));font-size:calc(15.5*var(--u))}#palco{order:1;flex:1;min-height:0;margin:calc(-2*var(--u)) 0 0}.lin,#bfase,#jogar{width:100%;max-width:calc(80*var(--u));align-self:center;margin-bottom:calc(1.5*var(--u))}.lin{order:2}#bfase{order:3}#jogar{order:4;margin-bottom:0}
  #quem{top:calc(max(12px,env(safe-area-inset-top)) + 0px);left:max(12px,env(safe-area-inset-left));right:auto;bottom:auto;max-width:none;padding:4px;font-size:0;gap:0}
- .eu{gap:12px}.eu button{padding:8px 12px 9px}.eu img{width:min(33vw,140px);height:min(33vw,140px)} #cards{flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible}.card{display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:8px;width:min(90vw,460px);padding:0 10px 5px 0;text-align:left}.card .ft{grid-row:1/3;margin:7px 0 7px 7px}.card b{align-self:end;font-size:clamp(23px,6.600vw,34px)}.card small{align-self:start;padding:0;font-size:clamp(14px,3.900vw,18px)}.painel h2{font-size:clamp(28px,9vw,54px)}#fundo{background:radial-gradient(90% 42% at 50% 42%,#ff8a5ed0,#ff6a6a00 72%),linear-gradient(165deg,#ff9440 0,#f8555f 30%,#dd3c86 56%,#9a2aa0 80%,#5e1f92 100%)}}
+ .eu{gap:8px}.eu button{padding:8px 9px 9px}.eu img,.eu .av>i{width:min(24vw,120px);height:min(24vw,120px)}#avatar{grid-template:minmax(0,41fr) minmax(0,59fr)/minmax(0,1fr)} #cards{flex-direction:column;align-items:center;justify-content:flex-start;overflow:visible}.card{display:grid;grid-template-columns:46% 1fr;grid-template-rows:1fr 1fr;align-items:center;column-gap:8px;width:min(90vw,460px);padding:0 10px 5px 0;text-align:left}.card .ft{grid-row:1/3;margin:7px 0 7px 7px}.card b{align-self:end;font-size:clamp(23px,6.600vw,34px)}.card small{align-self:start;padding:0;font-size:clamp(14px,3.900vw,18px)}.painel h2{font-size:clamp(28px,9vw,54px)}#fundo{background:radial-gradient(90% 42% at 50% 42%,#ff8a5ed0,#ff6a6a00 72%),linear-gradient(165deg,#ff9440 0,#f8555f 30%,#dd3c86 56%,#9a2aa0 80%,#5e1f92 100%)}}
 @media (prefers-reduced-motion:no-preference){#jogar{animation:pulsa 2.4s ease-in-out infinite}@keyframes pulsa{50%{transform:scale(1.018)}}}
 button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}
 </style>
@@ -105,7 +114,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2
 <main id="inicio" class="tela">
  <div id="col">
   <h1 id="logo" aria-label="Pega o Dante!"><span>Pega o</span><span>Dante!</span></h1>
-  <div class="lin"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="17" cy="15" r="8.500"/><path d="M1.500 41c0-10 6-15 15.500-15s15.500 5 15.500 15z"/><circle cx="35.500" cy="18" r="6.500"/><path d="M35.500 27c7.500 0 11.500 4 11.500 12H36c0-5-1.600-8.800-4.600-11.600 1.200-.3 2.600-.4 4.100-.4z"/></svg><b>Jogar</b><div class="seg junto" id="o-phones"><button data-v="2">2 pessoas</button><button data-v="cpu">Contra o PC</button></div></div>
+  <div class="lin"><svg viewBox="0 0 48 48" fill="#fff"><circle cx="17" cy="15" r="8.500"/><path d="M1.500 41c0-10 6-15 15.500-15s15.500 5 15.500 15z"/><circle cx="35.500" cy="18" r="6.500"/><path d="M35.500 27c7.500 0 11.500 4 11.500 12H36c0-5-1.600-8.800-4.600-11.600 1.200-.3 2.600-.4 4.100-.4z"/></svg><b>Jogar</b><div class="seg junto" id="o-phones"><button data-v="2">Até 4 pessoas</button><button data-v="cpu">Contra o PC</button></div></div>
   <div class="lin" id="row-mode"><svg viewBox="0 0 48 48"><path fill="#fff" d="M14 11h20c7 0 10 7 12 17 1.500 8-1 12-5 12-4.500 0-7-8-11-8H18c-4 0-6.500 8-11 8-4 0-6.500-4-5-12 2-10 5-17 12-17z"/><path stroke="#4a0b3a" stroke-width="3.400" stroke-linecap="round" d="M15 17v9M10.500 21.500h9"/><g fill="#4a0b3a"><circle cx="33" cy="17.500" r="2.300"/><circle cx="33" cy="25.500" r="2.300"/><circle cx="29" cy="21.500" r="2.300"/><circle cx="37" cy="21.500" r="2.300"/></g></svg><b>Modo</b><div class="seg junto" id="o-mode"><button data-v="vs">Disputa</button><button data-v="duo">Em dupla</button></div></div>
   <div class="lin"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="4.200" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="28" r="16"/><path d="M24 19v9h6M18 3.500h12M24 4v7M38 13l3-3"/></svg><b>Round</b><div class="seg" id="o-time"><button data-v="120">2 min</button><button data-v="180">3 min</button><button data-v="300">5 min</button></div></div>
   <button class="bt" id="bfase"><svg viewBox="0 0 64 64" fill="none" stroke="#4a0d3c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 19L6 25v31l17-7 18 7 17-7V19l-11 4.500M23 32v17M41 42v14"/><path fill="#4a0d3c" stroke="none" d="M34 2c8 0 14 6 14 13.500C48 26 34 38 34 38S20 26 20 15.500C20 8 26 2 34 2z"/><circle cx="34" cy="15.500" r="5.400" fill="#e9dcff" stroke="none"/></svg><i></i><span>Escolher fase<small id="fnome"></small></span></button>
@@ -117,21 +126,23 @@ button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2
 <div id="quem" hidden></div>
 <section id="fases" class="tela painel" hidden><button class="volta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Escolha a fase</h2><div id="cards"></div></section>
 <section id="sala" class="tela painel" hidden><button class="volta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2>Quem é você?</h2>
- <div class="dois"><div class="eu" id="o-role"><button data-v="0"><img src="img/fernanda.jpg" alt="">Fernanda</button><button data-v="1"><img src="img/charles.jpg" alt="">Charles</button></div>
+ <div class="dois"><div><div class="eu" id="o-role"><button data-v="fer"><img src="img/fernanda.jpg" alt="">Fernanda</button><button data-v="cha"><img src="img/charles.jpg" alt="">Charles</button><button data-v="av" class="av"><i id="av-r">+</i><span id="av-nn">Criar o meu</span></button></div><p style="margin-top:8px"><button class="edita" id="av-ed" hidden>Mudar meu avatar</button></p></div>
  <div id="conv"><div class="cod"><span>Sala</span><b id="cod"></b><button class="mini" id="nova">Nova</button></div><button class="zap" id="zap">Mandar convite</button><form class="cod" id="ent"><input id="codin" aria-label="Código da sala" placeholder="Código do convite" maxlength="120" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="go"><button class="mini">Entrar</button></form></div></div>
- <p id="aviso" role="status"></p><button class="vai" id="comeca">Começar!</button></section>
+ <div id="gente" hidden></div><p id="aviso" role="status"></p><button class="vai" id="comeca">Começar!</button></section>
+<section id="avatar" class="tela painel" hidden><div id="av-v"><canvas></canvas><button class="volta" aria-label="Voltar"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><p id="av-c">Arrumando o espelho…</p><button class="mini" id="av-s">Sortear</button></div><div id="av-o"><div id="av-t"><input id="av-n" aria-label="Seu nome" placeholder="Seu nome" maxlength="10" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="ok" id="av-ok">Pronto</button></div><div id="av-l"></div></div></section>
 <section id="como" class="tela painel" hidden><h2>Como joga?</h2><ul><li><svg viewBox="0 0 48 48" stroke="#2a1238" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="24" cy="32" rx="20" ry="9" fill="none" stroke="#35e07a" stroke-width="5"/><circle cx="24" cy="20" r="10" fill="#f9d9c4"/><path fill="#a8683c" d="M22 11c0-4 4-6 4-6s1 4-1 6z"/><circle cx="20.500" cy="20" r="1.500"/><circle cx="27.500" cy="20" r="1.500"/></svg><span>Entre no <b>círculo</b> do Dante e aperte <b>Pegar</b>.</span></li><li><svg viewBox="0 0 48 48" stroke="#2a1238" stroke-width="2.5" stroke-linejoin="round"><rect x="4" y="17" width="40" height="14" rx="7" fill="#fff"/><path d="M11 18h16v12H11a6 6 0 0 1 0-12z" fill="#35e07a" stroke="none"/><rect x="4" y="17" width="40" height="14" rx="7" fill="none"/></svg><span>Ou fique <b>3 segundos</b> lá dentro.</span></li><li><svg viewBox="0 0 48 48" stroke="#2a1238" stroke-width="2.5" stroke-linejoin="round"><path fill="#ff3b30" d="M10 10h28L24 38z"/></svg><span>Seta <b>vermelha</b>? Ele vai driblar.</span></li><li><svg viewBox="0 0 48 48" stroke="#2a1238" stroke-width="2.5" stroke-linejoin="round"><rect x="9" y="19" width="30" height="21" rx="2" fill="#ff5964"/><rect x="6" y="13" width="36" height="9" rx="2" fill="#ff8a90"/><path fill="#ffd23f" d="M21 13h6v27h-6z"/><path fill="none" d="M24 13c-9 0-10-9-4-8 3 0 4 8 4 8s1-8 4-8c6-1 5 8-4 8z"/></svg><span><b>Presentes</b> ajudam você ou atrapalham o outro.</span></li><li><svg viewBox="0 0 48 48" stroke="#3a1a10" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="25" r="20" fill="#fbd9c2"/><path fill="#a8683c" d="M8 17C10 7 19 3 26 5c9 0 14 6 14 12-5-4-10-5-15-4-7 0-12 1-17 4z"/><circle cx="17" cy="25" r="2"/><path fill="none" d="M27 25c2-3 6-3 8 0"/><path fill="#8a2030" d="M17 32h14c0 6-3 8-7 8s-7-2-7-8z"/></svg><span>A <b>carinha</b> no alto diz como está o Dante: de <b>calminho</b> a <b>impossível</b>.</span></li><li><svg viewBox="0 0 48 48" stroke="#2a1238" stroke-width="2.5" stroke-linejoin="round"><path fill="none" d="M13 11H6c0 8 3 12 9 12M35 11h7c0 8-3 12-9 12"/><path fill="#ffd23f" d="M13 7h22v12c0 8-5 12-11 12s-11-4-11-12z"/><path fill="#ffd23f" d="M21 31h6v6h6v5H15v-5h6z"/></svg><span>Ganhou <b>2 rounds</b>? É campeão!</span></li><li><svg viewBox="0 0 48 48" stroke="#2a1238" stroke-width="2.5" stroke-linejoin="round"><rect x="18" y="27" width="12" height="17" fill="#9a6a44"/><circle cx="24" cy="18" r="14" fill="#5faa4a"/></svg><span>Não mergulhe em <b>árvore</b> nem prateleira!</span></li></ul><button class="vai" data-fecha>Bora!</button></section>
 <section id="album" class="tela painel" hidden><h2>Álbum da família</h2><p id="alb-n"></p><div id="alb-g"></div><ul id="alb-p"></ul><button class="vai" data-fecha>Fechar</button></section>
 <section id="carrega" class="tela painel" hidden><h2 id="c-n"></h2><div id="barra"><i></i></div><p id="c-t" role="status"></p><button class="sai" id="c-s">Cancelar</button></section>
 <div id="toast" role="status"></div>
 <script src="firebase-config.js"></script>
-<script src="sala.js?v=28"></script>
-<script src="fases.js?v=28"></script>
-<script src="casa.js?v=28"></script>
+<script src="sala.js?v=29"></script>
+<script src="fases.js?v=29"></script>
+<script src="dante-avatar.js?v=29"></script>
+<script src="casa.js?v=29"></script>
 <script src="three.js"></script>
-<script src="dante-modelo.js?v=28"></script>
-<script src="dante-corpo.js?v=28"></script>
-<script src="dante3d.js?v=28"></script>
-<script src="sons.js?v=28" async></script>
+<script src="dante-modelo.js?v=29"></script>
+<script src="dante-corpo.js?v=29"></script>
+<script src="dante3d.js?v=29"></script>
+<script src="sons.js?v=29" async></script>
 </body>
 </html>

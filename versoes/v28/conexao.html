@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Teste de conexão</title>
+<style>body{font:20px/1.5 system-ui;margin:0;padding:24px;background:#2a1238;color:#fff}b{color:#ffd23f}</style>
+<h1>Teste de conexão</h1><p id="o">Conectando…</p>
+<script src="firebase-config.js"></script><script src="sala.js?v=3"></script>
+<script>const papel=/[?&]r=1/.test(location.search)?1:0,o=document.getElementById('o'),t0=Date.now();let n=0,ult='',msgs=0,achou=0,lat=[];
+claude.use('room').then(r=>{r.onPeers(e=>{const p=e.peers.find(p=>!p.isMe);if(p){if(!achou)achou=Date.now()-t0;msgs++;const x=p.presence;if(x.eco){const l=Date.now()-x.eco;if(l>=0&&l<20000){lat.push(l);if(lat.length>40)lat.shift()}}ult=x.ts}});
+setInterval(()=>{r.presence({k:'dante',role:papel,in:1,n:++n,ts:Date.now(),eco:ult||0});},60);
+setInterval(()=>{const s=__sala.info?__sala.info():[],m=lat.length?Math.round([...lat].sort((a,b)=>a-b)[lat.length>>1]):0;o.innerHTML='Sala <b>'+__sala.sala.toUpperCase()+'</b><br>Servidores: <b>'+s.map((v,i)=>(i+1)+(v?' ok':' fora')).join(', ')+'</b><br>Outro aparelho: <b>'+(__sala.open?'conectado':'esperando')+'</b>'+(achou?' (em '+(achou/1000).toFixed(1)+' s)':'')+'<br>Ligação: <b>'+(__sala.link2()?'direta':'pelo servidor')+'</b><br>Ida e volta: <b>'+m+' ms</b><br>Mensagens: <b>'+msgs+'</b>'},500)});</script></html>
