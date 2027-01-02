@@ -137,7 +137,7 @@ legend{float:left;padding:0}
 <section id="end" hidden><div><h2 id="e-t"></h2><p class="note" id="e-s"></p><div id="e-f" hidden></div></div><div><div id="score"></div><button class="go" id="again">Jogar de novo</button><button class="alt" id="home">Voltar ao início</button></div></section>
 
 <script>if(parent===window||!parent.__casa)location.replace('../'+location.hash);const CASA=parent.__casa;window.__sala=parent.__sala;window.claude={use:async()=>CASA.sala()};</script>
-<script src="../three.js"></script><script src="../dante-modelo.js?v=24"></script><script src="../dante-corpo.js?v=24"></script><script src="../dante-fer.js?v=24"></script><script src="../dante-cha.js?v=24"></script><script src="../dante-gente.js?v=24"></script>
+<script src="../three.js"></script><script src="../dante-modelo.js?v=25"></script><script src="../dante-corpo.js?v=25"></script><script src="../dante-fer.js?v=25"></script><script src="../dante-cha.js?v=25"></script><script src="../dante-gente.js?v=25"></script>
 <script>
 {
 const $=i=>document.getElementById(i),T=window.THREE;
@@ -276,7 +276,7 @@ function lovelyRig(h,x,y,z,r,iris,skin,man){const pt=p=>{if(p.z>.945)return'#0d0
   for(let i=0;i<5;i++)h.add(lock([[s*(x+.012+i*.0085),y+.0225-i*.0028,z+.0365-i*.0048],[s*(x+.0145+i*.0098),y+.0275-i*.0028,z+.0395-i*.0056],[s*(x+.0178+i*.0112),y+.0325-i*.0027,z+.0392-i*.0064]],.0015,1,6,5,.15),lash);
   h.on(5+j).add(lock([[s*(x-.026),y-.021,z+.03],[s*(x+.004),y-.0275,z+.0355],[s*(x+.034),y-.013,z+.024]],.0014,1,8,5,.3),mix(lash,skin,.45))}h.on(-1)}
 /* moods: lid, lower lid, brow slant (+ worried, - fierce), brow height, mouth open, smile */
-const MOOD={calmo:[0,.06,.05,0,0,.35],caca:[.1,.16,-.45,-.2,.1,.3],perto:[-.22,.06,.1,.65,.42,.85],pulo:[-.35,0,.3,1,.95,.15],riso:[.52,.74,.15,.55,.75,1],ai:[.78,.72,.8,-.15,.5,-.9],susto:[-.5,0,.55,1.25,.8,-.1],tonto:[.28,.05,.6,.3,.35,-.35],amor:[0,.2,.5,.6,.22,1],eca:[.4,.42,-.5,-.1,.32,-.8],triste:[.3,0,1,.15,.05,-.85],cafe:[-.55,0,0,.95,.5,1],vento:[.3,.35,-.1,.2,.3,.9],beijo:[.6,.35,.3,.4,.12,.1],
+const MOOD={calmo:[0,.06,.05,0,0,.35],risada:[.33,1,.25,.6,.9,1.1],comemora:[.08,.6,.1,.95,.9,1.1],medo:[-.5,.1,1,1,.45,-.6],exausto:[.46,.1,.7,.1,.42,-.2],frustra:[.25,.35,-.3,-.1,.05,-.9],caca:[.14,.26,-.52,-.24,.06,.18],perto:[-.22,.06,.1,.65,.42,.85],pulo:[-.35,0,.3,1,.95,.15],riso:[.52,.74,.15,.55,.75,1],ai:[.78,.72,.8,-.15,.5,-.9],susto:[-.5,0,.55,1.25,.8,-.1],tonto:[.28,.05,.6,.3,.35,-.35],amor:[0,.2,.5,.6,.22,1],eca:[.4,.42,-.5,-.1,.32,-.8],triste:[.3,0,1,.15,.05,-.85],cafe:[-.55,0,0,.95,.5,1],vento:[.3,.35,-.1,.2,.3,.9],beijo:[.6,.35,.3,.4,.12,.1],
  feliz:[0,.12,0,0,.55,.4],sapeca:[.3,.32,-.6,.25,.32,1],farra:[.08,.34,.25,.7,.95,1],cansado:[.5,.05,.7,.05,.7,-.2],gargalha:[.04,.36,.35,.9,1.1,1],uau:[-.55,0,.25,1.1,.85,0],lambida:[.6,.74,.4,.3,.8,1]};
 function feel(f,dt,mood,o={}){const v=f.v,m=MOOD[mood],r=1-Math.exp(-dt*(o.fast||11)),L=(k,x,q=r)=>{v[k]+=(x-v[k])*q};L('lid',m[0]);L('low',m[1]);L('ang',m[2]);L('by',m[3]);L('open',m[4]+(o.jaw||0));L('smile',m[5]);L('w',o.w||0);L('asy',o.asy||0);
   f.st-=dt;if(f.st<0){f.st=.5+random()*1.7;f.sx=(random()-.5)*.34;f.sy=(random()-.5)*.2}
@@ -870,7 +870,7 @@ function pose(p,k,t,v=0){if(p.pk!==k){if(p.pk&&PK<1)p.tr=p.tm=EASE[k]||.26;p.pk=
   else if(k==='cart'||k==='sit'){by=hy=k==='sit'?.6:.82;const q=k==='sit';set(lL,-1.45,1.4,.06);set(lR,-1.45,1.4,-.06);set(aL,q?-.55:-1.2,q?-.75:-.4,0,q?-.35:0);set(aR,q?-.55:-1.2,q?-.75:-.4,0,q?.35:0);cx=.04+.015*br;hyw=q?sin(now*.4+t)*.25:0}
   else if(k==='wade'){lean=.16;cx=.1;ry=.2*s;cy=-.3*s;by=hy=.92+.02*cos(2*t);set(lL,-s*.5-.18,.35+.75*max(0,c));set(lR,s*.5-.18,.35+.75*max(0,-c));set(aL,-.75+s*.3,-.75,.75,.35);set(aR,-.75-s*.3,-.75,-.75,-.35);hx=-.12}
   else if(k==='kick'){cx=-.18;lean=-.05;set(lR,-1.15,.12,0,0,.35);set(lL,.18,.2);set(aL,-.7,-.5,.6);set(aR,.8,-.4,-.4);hx=.12}
-  else if(k==='cheer'){const j=abs(sin(now*7.5+(p.id||0)));by=hy=.88+j*.16;cx=-.08;set(lL,-.1-.25*(1-j),.15+.5*(1-j),.06);set(lR,.05-.2*(1-j),.15+.5*(1-j),-.06);set(aL,-2.75,-.25+sin(now*11)*.2,.22);set(aR,-2.75,-.25+cos(now*11)*.2,-.22);hx=-.2}
+  else if(k==='cheer'){const j=abs(sin(now*7.5+(p.id||0)));by=hy=.88+j*.16;cx=-.08;const q=p.estilo?1:0;set(lL,-.1-.25*(1-j),.15+.5*(1-j),q?.13:.06);set(lR,.05-.2*(1-j),.15+.5*(1-j),q?-.13:-.06);set(aL,-2.75,-.25+sin(now*11)*.2,q?.42:.22);set(aR,-2.75,-.25+cos(now*11)*.2,q?-.42:-.22);hx=-.2}
   else if(k==='hop'){cx=-.12;set(lL,-.55,1.1,.12,0,.5);set(lR,.15,.9,-.12,0,.5);set(aL,-2.35,-.55,.35);set(aR,-2.35,-.55,-.35);hx=-.1}
   else if(k==='angry'){const q=sin(now*15);cx=.1;lean=.05;set(lL,-.06,.05,.1);set(lR,.06,.05,-.1);set(aL,.25,-1.35,.55,.5);set(aR,-1.75+q*.28,-1.25,-.12,-.2);hx=.08;hyw=q*.12}
   else if(k==='wave'){cx=.012*br;rz=.02;set(lL,0,.05,.02);set(lR,0,.05,-.02);set(aL,.05,-.25,.03);set(aR,-2.55,-.55,-.25+sin(now*9)*.05,sin(now*9)*.4);hyw=sin(now*1.5)*.08}
@@ -1587,19 +1587,19 @@ function stride(o,sh){const x=o.x,z=o.z,l=o.lx0===undefined?0:max(0,(x-o.lx0)*si
 const SP={tx:0,tv:0,tz:0,tw:0,ex:0,ev:0,ez:0,ew:0,h:0,ah:0,bz:0,bw:0};
 function faces(dt){const play=state==='play'||state==='pause',fr=state==='pause'?0:dt;if(!fr)return;
   P.forEach((p,i)=>{const f=p.m.face,q=P[1-i];if(!f)return;let m='calmo',o={};const l=hypot(d.x-p.x,d.z-p.z);
-   if(!play){if(state==='menu'){m=i?'caca':'perto';o.jaw=.06*sin(now*5+i)}else{const w=winner===p||(!winner&&P[0].score+P[1].score>0);m=w?'riso':'triste';if(w)o.jaw=.18*sin(now*11)}}
+   if(!play){if(state==='menu'){m=i?'caca':'perto';o.jaw=.06*sin(now*5+i)}else{const w=winner===p||(!winner&&P[0].score+P[1].score>0);m=w?(sin(now*1.3+i)>.2?'risada':'comemora'):'frustra';if(w)o.jaw=.18*sin(now*11)}}
    else{const g=gazeAt(p.m.head,d.x,.5,d.z);if(l<16||d.st==='held'){o.gx=g[0];o.gy=g[1]}
-    if(p.hold>0){m='riso';o.jaw=.2*sin(now*12);o.gx=0;o.gy=.5}
+    if(p.hold>0){m=p.hold>1.6?'comemora':'risada';o.jaw=.2*sin(now*12);o.gx=0;o.gy=.5}
     else if(p.down>0){if(p.star>0){if(p.down>1.62){m='ai';o.fast=30}else{m='tonto';o.roll=1;o.jaw=.12*sin(now*5);o.asy=.6*sin(now*2.3)}}else{m=p.down>.55?'ai':'susto';o.fast=26}}
     else if(p.love>0){m='amor';o.gx=0;o.gy=.1}
     else if(p.kiss>0){m='beijo';o.w=1;o.gx=0}
     else if(p.splat>0){m='eca';o.asy=.8}
     else if(p.dive>0){m='pulo';o.fast=30}
-    else if(d.st==='held'&&d.by===q){m=d.hold>1.9?'susto':'triste';o.fast=16}
+    else if(d.st==='held'&&d.by===q){m=d.hold>1.9?'medo':'frustra';o.fast=16}
     else if(p.v)m=abs(p.sp)>7?'vento':'calmo';
     else if(p.boost>0)m='cafe';
     else if(d.st==='free'&&l<4.2)m='perto';
-    else if(p.sp>3.2){m='caca';o.jaw=.12*max(0,sin(p.t*.5))}}
+    else if(p.sp>3.2){m='caca';o.jaw=.12*max(0,sin(p.t*.5))}const c=f.can=clamp((f.can||0)+(p.sp>4?fr:-fr*1.6),0,9);if(m==='calmo'&&c>3.5&&p.sp<2){m='exausto';o.jaw=.22*sin(now*7)}}
    feel(f,fr,m,o)});
   {const f=D.face,np=P[hypot(P[0].x-d.x,P[0].z-d.z)<hypot(P[1].x-d.x,P[1].z-d.z)?0:1],l=hypot(np.x-d.x,np.z-d.z);let m='feliz',o={};
    if(!play)m=state==='menu'?'farra':'gargalha';

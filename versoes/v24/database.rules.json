@@ -1,0 +1,41 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "salas": {
+      "$sala": {
+        "a": {
+          ".read": "$sala.matches(/^[a-z0-9]{5,12}$/)",
+          ".write": "$sala.matches(/^[a-z0-9]{5,12}$/) && (!newData.exists() || !data.exists() || data.child('i').val() === newData.child('i').val() || data.child('t').val() < now - 14000)",
+          ".validate": "newData.hasChildren(['i', 'q', 't', 'p'])",
+          "i": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "q": { ".validate": "newData.isNumber()" },
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "p": { ".validate": "newData.isString() && newData.val().length <= 8000" },
+          "$outro": { ".validate": false }
+        },
+        "b": {
+          ".read": "$sala.matches(/^[a-z0-9]{5,12}$/)",
+          ".write": "$sala.matches(/^[a-z0-9]{5,12}$/) && (!newData.exists() || !data.exists() || data.child('i').val() === newData.child('i').val() || data.child('t').val() < now - 14000)",
+          ".validate": "newData.hasChildren(['i', 'q', 't', 'p'])",
+          "i": { ".validate": "newData.isString() && newData.val().length <= 20" },
+          "q": { ".validate": "newData.isNumber()" },
+          "t": { ".validate": "newData.isNumber() && newData.val() <= now" },
+          "p": { ".validate": "newData.isString() && newData.val().length <= 8000" },
+          "$outro": { ".validate": false }
+        },
+        "sinal": {
+          "$lado": {
+            ".read": "$sala.matches(/^[a-z0-9]{5,12}$/) && $lado.matches(/^[ab]$/)",
+            ".write": "$sala.matches(/^[a-z0-9]{5,12}$/) && $lado.matches(/^[ab]$/)",
+            ".validate": "newData.hasChildren(['i', 'to', 's'])",
+            "i": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "to": { ".validate": "newData.isString() && newData.val().length <= 20" },
+            "s": { ".validate": "newData.isString() && newData.val().length <= 12000" },
+            "$outro": { ".validate": false }
+          }
+        }
+      }
+    }
+  }
+}

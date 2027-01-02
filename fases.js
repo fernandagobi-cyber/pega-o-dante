@@ -1,5 +1,5 @@
 /* to add a phase: one more line here and its file in fases/ */
-window.VERSAO='24';
+window.VERSAO='25';
 window.COMUNS=[["fralda", "💩", "Que meleca", "Derrube o outro com a fralda"], ["aika", "🐾", "Melhor amiga", "Mande a Aika derrubar o outro"], ["beijo", "💋", "Te amo, vida", "Mande um beijinho"], ["bike", "🚲", "Sobre rodas", "Pedale no parque ou passeie de carrinho no mercado"], ["amigo", "💬", "Bom papo", "Fale com alguém da fase"], ["raio", "⚡", "Raio", "Pegue o Dante em até 10 segundos"], ["dois", "✌️", "Dobradinha", "Pegue o Dante duas vezes seguidas"], ["chuva", "🌧️", "Dança na chuva", "Pegue o Dante na chuva ou com goteira no teto"], ["noite", "🌙", "Luzinha", "Pegue o Dante à noite"], ["banho", "🛁", "Bem limpinho", "Pegue o Dante ensaboado"]];
 window.FASES=[
 {"id": "parque", "nome": "Parque", "frase": "Lago, balanços e sorvete", "arquivo": "fases/parque.html", "foto": "img/parque.jpg", "figuras": [["lago", "🦆", "Banho de lago", "Pegue o Dante pertinho do lago"], ["parque", "🛝", "Hora do balanço", "Pegue o Dante perto do parquinho"], ["fonte", "⛲", "Na fonte", "Pegue o Dante perto da fonte"], ["coreto", "🎵", "Show no coreto", "Pegue o Dante perto do coreto"], ["quadra", "🏟️", "Dono da quadra", "Pegue o Dante na quadra de futebol"], ["gol", "⚽", "Golaço", "Faça um gol"]]},
